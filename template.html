@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SPT mods by MyButtHasARash</title>
+<meta name="description" content="Every released mod by MyButtHasARash for SPT 4.1.x and 5.0, with direct downloads.">
+<meta name="theme-color" content="#101a1c">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><circle cx='12' cy='12' r='12' fill='%23ff6f59'/><path d='M12 5v9M8 10.500l4 4 4-4M7 18h10' fill='none' stroke='%23101a1c' stroke-width='2.400' stroke-linecap='round' stroke-linejoin='round'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#101a1c;--up:#1a2729;--line:#2c3c3f;--ink:#f4f0e8;--dim:#a9b8b8;--hot:#ff6f59}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{font-stretch:115%;line-height:1.1}
+a{color:inherit}
+svg{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:1.700;stroke-linecap:round;stroke-linejoin:round;flex:none}
+:focus-visible{outline:2px solid var(--hot);outline-offset:3px}
+.wrap{max-width:1320px;margin:auto;padding-inline:max(16px,3vw)}
+header{background:var(--up);overflow:hidden}
+header .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px;align-items:center;min-height:330px}
+.hi{padding-block:44px}
+h1{font-size:clamp(28px,3.300vw,46px);font-weight:800}
+.hi p{margin-top:16px;font-size:18px;color:var(--dim);max-width:34em}
+.hi strong{color:var(--ink)}
+.strip{display:flex;align-self:stretch;margin-right:-60px}
+.strip i{flex:1;margin-left:-34px;background:center/cover;clip-path:polygon(60px 0,100% 0,calc(100% - 60px) 100%,0 100%)}
+.cols{display:grid;grid-template-columns:232px minmax(0,1fr);gap:40px;padding-top:32px}
+aside{position:sticky;top:20px;align-self:start;display:grid;gap:18px}
+#q{width:100%;height:46px;padding:0 14px;font:inherit;color:inherit;background:var(--up);border:1px solid var(--line);border-radius:10px}
+#q::placeholder{color:#8fa0a0}
+.ver{display:grid;grid-template-columns:repeat(3,1fr);padding:4px;background:var(--up);border-radius:10px}
+.ver button{height:38px;font:600 15px Archivo,sans-serif;color:var(--dim);background:none;border:0;border-radius:7px;cursor:pointer}
+.ver [aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.menu{display:grid;gap:2px}
+.menu a{display:flex;justify-content:space-between;gap:10px;padding:10px 12px;border-radius:8px;color:var(--dim);text-decoration:none;font-weight:500}
+.menu a:hover{color:var(--ink);background:var(--up)}
+.menu a.on{color:var(--hot);background:var(--up)}
+.menu a.off{opacity:.45}
+.how{font-size:14px;color:var(--dim);padding:0 12px}
+.how b{color:var(--ink)}
+section{margin-bottom:48px}
+h2{font-size:26px;font-weight:700;margin-bottom:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:20px}
+.mod{display:flex;flex-direction:column;background:var(--up);border-radius:14px;overflow:hidden;scroll-margin-top:20px}
+.mod:target{outline:2px solid var(--hot)}
+[hidden]{display:none!important}
+.pic{aspect-ratio:16/8.500;background:#0a1112;overflow:hidden}
+.pic img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .3s}
+.contain img{object-fit:contain}.top img{object-position:50% 22%}
+.mod:hover .pic img{transform:scale(1.030)}
+.ico{display:grid;place-items:center;font-size:84px;color:var(--hot);background:radial-gradient(circle at 50% 45%,#35494b,#1f2f31 70%)}
+.ico svg{stroke-width:1.200}
+.in{flex:1;display:flex;flex-direction:column;padding:16px 18px 8px}
+h3{font-size:20px;font-weight:700}
+.pre{display:inline-block;margin-left:8px;padding:3px 7px;border-radius:5px;background:#3c4f51;font-size:13px;font-weight:600;font-stretch:100%;vertical-align:2px}
+.tagline{margin-top:5px;color:var(--dim)}
+.note{margin-top:12px;padding:9px 12px;border-radius:8px;background:#40302b;color:#ffd9cf;font-size:14px}
+.get{display:flex;gap:8px;margin-top:auto;padding-top:14px}
+.dl{flex:1;display:flex;align-items:center;gap:5px;height:44px;padding:0 9px;border-radius:9px;text-decoration:none;font-size:15px;white-space:nowrap}
+.dl svg{stroke-width:2.200}
+.dl b{font-size:14px}
+.dl span{margin-left:auto;font-size:13px;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.v5{background:var(--hot);color:#1d0f0c}
+.v4{box-shadow:inset 0 0 0 1.500px #587073}
+.v5:hover{background:#ff8b78}.v4:hover{background:#2c3f42}
+summary{padding:12px 0;color:var(--dim);font-size:14px;cursor:pointer}
+summary:hover{color:var(--ink)}
+details p{font-size:15px}
+.small{margin-top:8px;color:var(--dim);font-size:14px!important}
+details nav{display:flex;flex-wrap:wrap;gap:2px 16px;font-size:14px;padding-block:6px 8px}
+details nav a{padding-block:6px;text-underline-offset:3px;text-decoration-color:var(--hot)}
+#none{padding:60px 0;color:var(--dim);text-align:center}
+footer{padding-block:20px 48px;color:var(--dim);font-size:14px}
+@media(max-width:900px){
+h1{font-size:clamp(25px,7.300vw,42px)}header .wrap{grid-template-columns:1fr;gap:0}.hi{padding-block:32px 24px}.strip{height:130px;margin-inline:-20px -60px}
+.cols{display:block;padding-top:0}
+aside{top:0;z-index:2;background:var(--bg);margin-inline:calc(-1*max(16px,3vw));padding:12px max(16px,3vw);grid-template-columns:1fr 190px;gap:10px;margin-bottom:20px;border-bottom:1px solid var(--line)}
+.menu{grid-column:1/-1;display:flex;overflow-x:auto;scrollbar-width:none;margin-inline:calc(-1*max(16px,3vw));padding-inline:max(16px,3vw)}.menu a{flex:none}.menu span,.how{display:none}
+html{scroll-padding-top:140px}.mod{scroll-margin-top:0}}
+@media(max-width:480px){aside{grid-template-columns:1fr 156px}.ver button{font-size:14px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.pic img{transition:none}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div class="hi"><h1>MyButtHasARash’s SPT mods</h1><p>{{COUNT}} mods for SPT 5.0 and 4.1.x. The SPT sites close on <strong>January 14, 2027</strong>, so this is where you’ll find mine.</p></div>
+<div class="strip" aria-hidden="true"><i style="background-image:url(img/h1.webp)"></i><i style="background-image:url(img/h2.webp)"></i><i style="background-image:url(img/h3.webp)"></i></div>
+</div></header>
+<div class="wrap cols">
+<aside>
+<input id="q" type="search" placeholder="Find a mod" aria-label="Find a mod" autocomplete="off">
+<div class="ver" role="group" aria-label="SPT version"><button aria-pressed="true" value="">All</button><button aria-pressed="false" value="5.0">5.0</button><button aria-pressed="false" value="4.1">4.1</button></div>
+<nav class="menu" aria-label="Categories">{{MENU}}</nav>
+<p class="how"><b>To install,</b> extract the zip into your SPT folder.</p>
+</aside>
+<main>
+{{MODS}}<p id="none" hidden>Nothing matches that. Try another word or SPT version.</p>
+<footer>Fan-made mods, not affiliated with Battlestate Games. Files are hosted on GitHub.</footer>
+</main>
+</div>
+<script>
+{
+const secs=[...document.querySelectorAll('section')],q=document.getElementById('q'),ver=document.querySelector('.ver'),link=s=>document.querySelector(`.menu a[href="#${s.id}"]`);
+let want='';
+const show=()=>{
+  const words=q.value.toLowerCase().split(/\s+/).filter(Boolean);let all=0;
+  for(const s of secs){
+    let n=0;
+    for(const m of s.querySelectorAll('.mod')){
+      const ok=words.every(w=>m.dataset.w.includes(w))&&(!want||m.dataset.s.split(' ').includes(want));
+      m.hidden=!ok;n+=ok;
+      for(const d of m.querySelectorAll('.dl'))d.hidden=!!want&&!d.classList.contains('v'+want[0]);
+    }
+    s.hidden=!n;all+=n;link(s).classList.toggle('off',!n);link(s).querySelector('span').textContent=n;
+  }
+  document.getElementById('none').hidden=all>0;
+};
+const spy=()=>{
+  const open=secs.filter(s=>!s.hidden);
+  const end=innerHeight+scrollY>=document.body.scrollHeight-4;
+  const now=end?open.at(-1):open.filter(s=>s.getBoundingClientRect().top<220).at(-1)||open[0];
+  for(const s of secs)link(s).classList.toggle('on',s===now);
+};
+q.addEventListener('input',()=>{show();spy()});
+ver.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  want=b.value;for(const x of ver.children)x.setAttribute('aria-pressed',x===b);show();spy();
+});
+addEventListener('scroll',spy,{passive:true});
+show();spy();
+}
+</script>
+</body>
+</html>
