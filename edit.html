@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://api.github.com; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#101a1c">
+<title>Edit my mods</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap">
+<link rel="stylesheet" href="edit.css">
+<script type="module" src="edit.js"></script>
+</head>
+<body>
+<main id="signin">
+<h1>Edit my mods</h1>
+<form id="login">
+<p>Only MyButtHasARash can save changes here. Sign in with your GitHub key.</p>
+<label>Account<input id="who" name="username" autocomplete="username" value="MyButtHasARash" readonly></label>
+<label>Key<input id="key" name="password" type="password" autocomplete="current-password" required placeholder="github_pat_..."></label>
+<p class="err" id="loginerr" role="alert" hidden></p>
+<button class="hot" id="go">Sign in</button>
+<p class="dim">The key is forgotten when you close this tab. Let your browser save it as a password so you don't have to paste it again.</p>
+</form>
+<details><summary>I don't have a key yet</summary>
+<ol>
+<li><a id="make" target="_blank" rel="noopener noreferrer">Open GitHub's new key page</a>. The name and permission are filled in.</li>
+<li>Under <b>Repository access</b>, choose <b>Only select repositories</b> and pick <b>MyButtHasARash.github.io</b>.</li>
+<li>Check that <b>Contents</b> is set to <b>Read and write</b>, then press <b>Generate token</b>.</li>
+<li>Copy the key and paste it above. Don't share it: whoever has it can change this page.</li>
+</ol></details>
+</main>
+<div id="app" hidden>
+<header><div><h1>Edit my mods</h1><p class="dim" id="sum"></p></div><button class="hot" id="add">Add a mod</button></header>
+<main id="list"></main>
+<div id="bar"><p id="state" role="status"></p><button id="undo">Discard changes</button><button id="preview">Preview</button><button class="hot" id="save">Save and publish</button></div>
+</div>
+<dialog id="dlg" aria-labelledby="dt"><form id="form">
+<h2 id="dt"></h2>
+<div id="pick"><label>Repository<select id="repo"></select></label>
+<label id="otherbox" hidden>Owner and name<input id="other" placeholder="Owner/Repository" autocomplete="off"></label></div>
+<p id="found" class="dim" role="status"></p>
+<label>Name<input id="name" required maxlength="60"></label>
+<label>One line<input id="tag" required maxlength="90"></label>
+<label>About<textarea id="about" required rows="4"></textarea></label>
+<label>Category<select id="group"></select></label>
+<fieldset><legend>Type</legend><label class="ck"><input type="checkbox" id="client">Client</label><label class="ck"><input type="checkbox" id="server">Server</label></fieldset>
+<label>Needs <span class="dim">(optional) Write links as [BigBrain](https://...)</span><input id="needs"></label>
+<label>Warning <span class="dim">(optional) For example, what to do before removing it</span><textarea id="warn" rows="2"></textarea></label>
+<fieldset><legend>Picture or icon</legend><div class="art"><div id="shot"></div><div>
+<label>Upload a picture<input type="file" id="file" accept="image/*"></label>
+<label id="fitbox">Picture fit<select id="fit"><option value="">Fill the card</option><option value="top">Fill, keep the top</option><option value="contain">Show all of it</option></select></label>
+<button type="button" id="noart">Use an icon instead</button></div></div><div id="icons" role="group" aria-label="Icons"></div></fieldset>
+<p class="err" id="formerr" role="alert" hidden></p>
+<div class="end"><button type="button" id="cancel">Cancel</button><button class="hot" id="ok">Done</button></div>
+</form></dialog>
+<dialog id="pv" aria-label="Preview"><div class="pvbar"><b>Preview, not published yet</b><button id="pvx">Close</button></div><iframe id="frame" sandbox title="Preview of the page"></iframe></dialog>
+</body>
+</html>
