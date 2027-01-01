@@ -131,7 +131,7 @@ function open(m) {
   $('group').innerHTML = Object.entries(site.groups).map(([g, t]) => `<option value="${g}">${esc(t)}</option>`).join('');
   $('icons').innerHTML = Object.entries(site.icons).map(([k, p]) => `<button type="button" data-k="${k}" aria-label="${k}">${svg(p)}</button>`).join('');
   if (m) {
-    for (const k of ['name', 'tag', 'about', 'group', 'needs', 'warn']) $(k).value = m[k] || '';
+    for (const k of ['name', 'tag', 'about', 'group', 'credit', 'needs', 'warn']) $(k).value = m[k] || '';
     for (const k of ['client', 'server']) $(k).checked = m.kind.includes(k);
     look4(m);
   } else {
@@ -180,7 +180,7 @@ $('form').addEventListener('submit', async e => {
     finally { $('ok').disabled = false; }
   }
   const m = cur || {...c};
-  for (const k of ['name', 'tag', 'about', 'group', 'needs', 'warn']) { const v = $(k).value.trim().replace(/\s+/g, ' '); if (v) m[k] = v; else delete m[k]; }
+  for (const k of ['name', 'tag', 'about', 'group', 'credit', 'needs', 'warn']) { const v = $(k).value.trim().replace(/\s+/g, ' '); if (v) m[k] = v; else delete m[k]; }
   if (!m.name || !m.tag || !m.about) return err('Name, one line and about cannot be empty.');
   m.kind = kind;
   if (look.pic) { m.pic = look.pic; delete m.icon; if (look.fit) m.fit = look.fit; else delete m.fit; }

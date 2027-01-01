@@ -34,10 +34,11 @@ function card(m, f, site) {
   const pre = have.some(s => f[s].pre) ? '<span class="pre">Pre-release</span>' : '';
   let note = m.needs ? `<p class="note"><b>Needs</b> ${needs(m.needs)}</p>` : '';
   if (m.warn) note += `<p class="note">${esc(m.warn)}</p>`;
+  const by = m.credit ? `<p class="by">${needs(m.credit)}</p>` : '';
   const words = esc(`${m.name} ${m.tag} ${m.about} ${m.repo}`.toLowerCase());
   const kind = m.kind.join(' and ');
   return `<article class="mod" id="${m.repo.toLowerCase()}" data-s="${Object.keys(f).join(' ')}" data-w="${words}">
-${top}<div class="in"><h3>${name}${pre}</h3><p class="tagline">${esc(m.tag)}</p>${note}<div class="get">${btn}</div>
+${top}<div class="in"><h3>${name}${pre}</h3><p class="tagline">${esc(m.tag)}</p>${by}${note}<div class="get">${btn}</div>
 <details><summary>More about it</summary><p>${esc(m.about)}</p><p class="small">${kind[0].toUpperCase() + kind.slice(1)} mod, updated ${d} ${MONTHS[mo - 1]} ${y}</p><nav><a href="${url}">Source</a><a href="${url}/issues">Report a bug</a><a href="${url}/releases">All versions</a></nav></details></div>
 </article>`;
 }

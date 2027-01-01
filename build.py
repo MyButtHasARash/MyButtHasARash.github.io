@@ -51,9 +51,10 @@ def card(m, f):
     pre = '<span class="pre">Pre-release</span>' if any(x["pre"] for x in f.values()) else ""
     note = f'<p class="note"><b>Needs</b> {needs(m["needs"])}</p>' if m.get("needs") else ""
     if m.get("warn"): note += f'<p class="note">{escape(m["warn"])}</p>'
+    by = f'<p class="by">{needs(m["credit"])}</p>' if m.get("credit") else ""
     words = escape(f'{m["name"]} {m["tag"]} {m["about"]} {m["repo"]}'.lower())
     return f'''<article class="mod" id="{m["repo"].lower()}" data-s="{" ".join(f)}" data-w="{words}">
-{top}<div class="in"><h3>{name}{pre}</h3><p class="tagline">{escape(m["tag"])}</p>{note}<div class="get">{btn}</div>
+{top}<div class="in"><h3>{name}{pre}</h3><p class="tagline">{escape(m["tag"])}</p>{by}{note}<div class="get">{btn}</div>
 <details><summary>More about it</summary><p>{escape(m["about"])}</p><p class="small">{" and ".join(m["kind"]).capitalize()} mod, updated {day.day} {day:%B %Y}</p><nav><a href="{url}">Source</a><a href="{url}/issues">Report a bug</a><a href="{url}/releases">All versions</a></nav></details></div>
 </article>'''
 
